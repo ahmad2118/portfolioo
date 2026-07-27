@@ -1,0 +1,272 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Ahmad Yasin — Web Developer</title>
+<meta name="description" content="Ahmad Yasin — Web Developer based in Pakistan.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,500;9..144,600;9..144,700&family=Sora:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --bg:#0c1220;
+    --surface:#121a2b;
+    --border:#232f47;
+    --text:#e9edf5;
+    --text-muted:#8d97ae;
+    --text-dim:#5c6689;
+    --accent:#d9a441;
+    --radius:10px;
+    --maxw:880px;
+  }
+
+  *{margin:0;padding:0;box-sizing:border-box;}
+  html{scroll-behavior:smooth;}
+  @media (prefers-reduced-motion: reduce){
+    html{scroll-behavior:auto;}
+    *{animation-duration:0.001ms !important; transition-duration:0.001ms !important;}
+  }
+
+  body{
+    background:var(--bg);
+    color:var(--text);
+    font-family:'Sora', sans-serif;
+    line-height:1.65;
+    -webkit-font-smoothing:antialiased;
+  }
+
+  a{color:inherit;}
+  ::selection{background:var(--accent); color:#12100a;}
+  :focus-visible{outline:2px solid var(--accent); outline-offset:3px; border-radius:4px;}
+
+  .wrap{max-width:var(--maxw); margin:0 auto; padding:0 48px;}
+
+
+  header{
+    position:sticky; top:0; z-index:50;
+    background:rgba(12,18,32,0.85);
+    backdrop-filter:blur(10px);
+    border-bottom:1px solid var(--border);
+  }
+  nav.wrap{
+    display:flex; align-items:center; justify-content:space-between;
+    padding:20px 48px;
+  }
+  .brand{ font-size:15px; font-weight:600; letter-spacing:0.01em; }
+  .navlinks{ display:flex; gap:32px; list-style:none; font-size:14px; }
+  .navlinks a{ text-decoration:none; color:var(--text-muted); transition:color .2s ease; }
+  .navlinks a:hover{ color:var(--text); }
+
+  .hero{ padding:160px 0 100px; }
+  .eyebrow{
+    font-size:13px; letter-spacing:0.06em; text-transform:uppercase;
+    color:var(--accent); margin-bottom:20px; font-weight:600;
+  }
+  h1{
+    font-family:'Fraunces', serif;
+    font-weight:600;
+    font-size:clamp(40px, 6.5vw, 64px);
+    line-height:1.08;
+    letter-spacing:-0.01em;
+  }
+  .role{ font-size:18px; color:var(--text-muted); margin-top:18px; font-weight:400; }
+  .lede{ margin-top:22px; max-width:540px; color:var(--text-muted); font-size:16.5px; }
+
+  .hero-cta{ margin-top:38px; display:flex; gap:14px; flex-wrap:wrap; }
+  .btn{
+    font-size:14.5px; text-decoration:none; padding:13px 26px;
+    border-radius:7px; display:inline-flex; align-items:center; gap:8px;
+    font-weight:600; transition:transform .18s ease, box-shadow .18s ease, background .18s ease, border-color .18s ease;
+  }
+  .btn-primary{ background:var(--accent); color:#171106; }
+  .btn-primary:hover{ transform:translateY(-2px); box-shadow:0 8px 22px rgba(217,164,65,0.22); }
+  .btn-ghost{ border:1px solid var(--border); color:var(--text); font-weight:500; }
+  .btn-ghost:hover{ border-color:var(--text-muted); transform:translateY(-2px); }
+
+  section{ padding:90px 0; border-top:1px solid var(--border); }
+  .eyebrow-sm{
+    font-size:13px; letter-spacing:0.06em; text-transform:uppercase;
+    color:var(--accent); margin-bottom:14px; font-weight:600;
+  }
+  h2{
+    font-family:'Fraunces', serif;
+    font-weight:600;
+    font-size:clamp(28px, 4vw, 36px);
+    letter-spacing:-0.01em;
+    margin-bottom:26px;
+  }
+
+  .about-text p{ color:var(--text-muted); font-size:16.5px; max-width:640px; }
+  .about-text p + p{ margin-top:16px; }
+  .about-text strong{ color:var(--text); font-weight:600; }
+
+  .skills-grid{
+    display:grid;
+    grid-template-columns:repeat(auto-fill, minmax(150px, 1fr));
+    gap:12px;
+  }
+  .skill{
+    border:1px solid var(--border);
+    background:var(--surface);
+    border-radius:8px;
+    padding:15px 18px;
+    font-size:14px;
+    color:var(--text);
+    text-align:center;
+    transition:border-color .2s ease, transform .2s ease;
+  }
+  .skill:hover{ border-color:var(--accent); transform:translateY(-2px); }
+
+  .contact-panel{
+    background:var(--surface);
+    border:1px solid var(--border);
+    border-radius:var(--radius);
+    padding:48px;
+  }
+  .contact-panel h2{ margin-bottom:12px; }
+  .contact-intro{ color:var(--text-muted); font-size:16px; max-width:460px; margin-bottom:32px; }
+
+  .contact-list{ list-style:none; display:flex; flex-direction:column; gap:12px; max-width:440px; }
+  .contact-list li{
+    font-size:15px;
+    border:1px solid var(--border);
+    border-radius:8px;
+    padding:16px 18px;
+    background:var(--bg);
+    display:flex;
+    align-items:center;
+    gap:14px;
+  }
+  .contact-list .label{
+    color:var(--text-dim); font-size:11px; text-transform:uppercase;
+    letter-spacing:0.06em; display:block; margin-bottom:3px;
+  }
+  .contact-list .value{ color:var(--text); }
+  .contact-list a.value{ text-decoration:none; }
+  .contact-list a.value:hover{ color:var(--accent); }
+  .contact-list svg{ width:18px; height:18px; color:var(--accent); flex-shrink:0; }
+
+  .copy-btn{
+    margin-left:auto;
+    background:none;
+    border:1px solid var(--border);
+    color:var(--text-dim);
+    font-size:12px;
+    padding:6px 12px;
+    border-radius:6px;
+    cursor:pointer;
+    transition:all .2s ease;
+    font-family:inherit;
+  }
+  .copy-btn:hover{ border-color:var(--accent); color:var(--accent); }
+
+  footer{ border-top:1px solid var(--border); padding:32px 0; }
+  .footer-row{
+    display:flex; justify-content:space-between; align-items:center;
+    flex-wrap:wrap; gap:10px; font-size:13.5px; color:var(--text-dim);
+  }
+
+  @media (max-width: 720px){
+    .wrap{ padding:0 28px; }
+    .navlinks{ display:none; }
+    .hero{ padding:100px 0 60px; }
+    .contact-panel{ padding:32px 26px; }
+    section{ padding:64px 0; }
+  }
+</style>
+</head>
+<body>
+
+<header>
+  <nav class="wrap">
+    <div class="brand">Ahmad Yasin</div>
+    <ul class="navlinks">
+      <li><a href="#about">About</a></li>
+      <li><a href="#skills">Skills</a></li>
+      <li><a href="#contact">Contact</a></li>
+    </ul>
+  </nav>
+</header>
+
+<main>
+  <section class="hero wrap" style="border-top:none;">
+    <div class="eyebrow">Available for web development internships</div>
+    <h1>Ahmad Yasin</h1>
+    <p class="role">Web Developer, based in Pakistan</p>
+    <p class="lede">I build clean, functional websites and enjoy learning by doing — currently sharpening my skills in web development through hands-on internship work.</p>
+    <div class="hero-cta">
+      <a href="#contact" class="btn btn-primary">Get in touch</a>
+      <a href="#about" class="btn btn-ghost">About me</a>
+    </div>
+  </section>
+
+  <section id="about" class="wrap">
+    <div class="eyebrow-sm">About</div>
+    <h2>A little about me</h2>
+    <div class="about-text">
+      <p>I'm <strong>Ahmad Yasin</strong>, a web developer from <strong>Pakistan</strong> at the start of my professional journey. I'm currently pursuing a web development internship, where I'm working through real, hands-on tasks under the guidance of a development team.</p>
+      <p>I care about writing clean, functional code and building websites that simply work well for the people using them. I'm always looking to pick up new tools and deepen my understanding of how the web is built, one project at a time.</p>
+    </div>
+  </section>
+
+  <section id="skills" class="wrap">
+    <div class="eyebrow-sm">Skills</div>
+    <h2>Tools I work with</h2>
+    <div class="skills-grid">
+      <div class="skill">HTML5</div>
+      <div class="skill">CSS3</div>
+      <div class="skill">JavaScript</div>
+      <div class="skill">PHP</div>
+      <div class="skill">Responsive Design</div>
+      <div class="skill">Git</div>
+    </div>
+  </section>
+
+  <section id="contact" class="wrap">
+    <div class="contact-panel">
+      <div class="eyebrow-sm">Contact</div>
+      <h2>Let's work together</h2>
+      <p class="contact-intro">I'm currently available for web development internship opportunities. Feel free to reach out — I'd love to hear from you.</p>
+      <ul class="contact-list">
+        <li>
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 4h16v16H4z"/><path d="m22 6-10 7L2 6"/></svg>
+          <span>
+            <span class="label">Email</span>
+            <a class="value" href="mailto:ahmadyasin.97786@gmail.com">ahmadyasin.97786@gmail.com</a>
+          </span>
+          <button class="copy-btn" id="copyBtn" type="button">Copy</button>
+        </li>
+        <li>
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0Z"/><circle cx="12" cy="10" r="3"/></svg>
+          <span>
+            <span class="label">Location</span>
+            <span class="value">Pakistan</span>
+          </span>
+        </li>
+      </ul>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap footer-row">
+    <span>© <span id="year"></span> Ahmad Yasin. All rights reserved.</span>
+    <span>Designed &amp; developed by Ahmad Yasin</span>
+  </div>
+</footer>
+
+<script>
+  document.getElementById('year').textContent = new Date().getFullYear();
+  const copyBtn = document.getElementById('copyBtn');
+  const email = 'ahmadyasin.97786@gmail.com';
+  copyBtn.addEventListener('click', () => {
+    navigator.clipboard.writeText(email).then(() => {
+      copyBtn.textContent = 'Copied';
+      setTimeout(() => { copyBtn.textContent = 'Copy'; }, 1800);
+    });
+  });
+</script>
+
+</body>
+</html>
